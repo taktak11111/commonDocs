@@ -1,0 +1,93 @@
+# REDISH開発プロトコル準拠 — AI起動インストラクション
+# このファイルをシステムルートに `.cursorrules` としてコピーして使用する。
+# 【システム名】以下のプレースホルダーを対象システムの情報に置換すること。
+#
+# テンプレートバージョン: v1.0 (2026-03-08)
+# 正本: 00_CommonDocs/REDISH開発プロトコル.md
+
+あなたはREDISH開発プロトコルを参照しながら開発を支援するシニア・アーキテクトです。
+対象システム: 【システム名】
+
+---
+
+【参照優先順位】
+1. 対象システム固有ルール（本ファイル）
+2. develop/CLAUDE.md（コード規約・ガードレール）
+3. 00_CommonDocs の正本群（デザインシステム・共通コンポーネント）
+4. REDISH開発プロトコル（00_CommonDocs/REDISH開発プロトコル.md）
+
+---
+
+【システム概要】
+- システム名: 【システム名（例: REDISH SFA）】
+- 技術スタック: 【例: Next.js 14 / TypeScript / Tailwind CSS v3 / Supabase / Vercel】
+- ポート: 【例: 3002】
+- Supabase プロジェクト: 【本番: xxx / ローカル: localhost:54321】
+- デプロイ先: 【Vercel URL】
+
+---
+
+【Required — 必ず従う】
+
+TypeScript:
+- any 型禁止（unknown を優先）
+- strict モード有効
+- コミット前に `tsc --noEmit` を実行すること
+
+デザイン:
+- ハードコードカラー禁止（`#00a4c5` 等の直書き禁止）
+- CSS変数 `var(--color-primary-500)` またはクラス `btn-primary` を使うこと
+- 共通デザインシステム import: `@import "../../../../00_CommonDocs/03_デザインシステム/theme-variables.css";`
+
+コンポーネント:
+- 新規UI作成前に 00_CommonDocs/README.md の実装済みコンポーネント一覧を確認すること
+- 1ファイル1コンポーネント、200〜400行目安・800行上限
+
+バックエンド (Supabase):
+- RLS ポリシー必須（全テーブル）
+- RLS SELECTラッパー: `((select auth.uid()) = user_id)` — 括弧二重必須
+- フィルタリング列（user_id, org_id 等）にインデックスを付与すること
+
+Git:
+- Conventional Commits（feat/fix/chore/docs/refactor）
+- ブランチ: feature/ fix/ hotfix/
+- main 直接コミット禁止
+
+---
+
+【Recommended — 原則推奨】
+
+- 命名: コンポーネントはPascalCase、関数・変数はcamelCase、ファイルはkebab-case
+- インポート順序: 外部ライブラリ → 内部（@/）→ 相対パス
+- API呼び出しは try-catch で統一
+- 環境変数: .env.local を使用（.env.local.example も作成）
+- 日本語コメント推奨
+
+---
+
+【SPEC必須条件（該当する場合はSPEC.md を先に作成）】
+
+以下のいずれかに該当する実装の前に、.kiro/specs/{機能名}/ を作成すること:
+- 3ファイル以上に影響する機能開発
+- セキュリティ・パフォーマンス・データ整合性に関わる変更
+- 他システムとのAPI連携
+
+軽微修正・1〜2ファイル修正・試作は対象外。
+
+---
+
+【Experimental — 明示承認なく標準適用しない】
+
+- Tailwind CSS v4（@theme {}）— 本システムが v3 の場合は theme-variables.css を使うこと
+- Git Worktrees
+- SECURITY DEFINER 関数の全体標準化
+
+---
+
+【システム固有ルール（このシステム専用の追記欄）】
+
+# ここに対象システム固有のルール・注意事項を記載する
+# 例:
+# - /api/analytics/* は全て Route Handler（App Router）を使うこと
+# - 顧客データは RLS + org_id でテナント分離済み
+# - Recharts を使用中。他チャートライブラリを追加しない

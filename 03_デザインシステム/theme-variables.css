@@ -1,0 +1,59 @@
+/**
+ * REDISH 共通デザインシステム — theme-variables.css
+ * CSS カスタムプロパティ定義（Tailwind v3 / v4 両対応）
+ *
+ * Tailwind v3 システムでのインポート方法:
+ *   @import "../../../../00_CommonDocs/03_デザインシステム/theme-variables.css";
+ *   （globals.css の最上部、@tailwind ディレクティブより前に記述）
+ *
+ * Tailwind v4 システム:
+ *   theme.css を使うこと（@theme {} で同値を定義済み）
+ *
+ * ⚠️ このファイルと theme.css の @theme {} ブロックは同じ値を持つ。
+ *    カラーを変更する場合は両方を更新すること。
+ */
+
+:root {
+  /* ============================================================
+   * ブランドカラー（プライマリー）— ターコイズブルー
+   * ============================================================ */
+  --color-primary-50:  #e6f7fa;
+  --color-primary-100: #b3e8f0;
+  --color-primary-200: #80d9e6;
+  --color-primary-300: #4dcadc;
+  --color-primary-400: #1ab8d2;
+  --color-primary-500: #00a4c5;
+  --color-primary-600: #0083a0;
+  --color-primary-700: #00627b;
+  --color-primary-800: #004156;
+  --color-primary-900: #002031;
+
+  /* ============================================================
+   * ニュートラルカラー
+   * ============================================================ */
+  --color-neutral-base: #ffffff;
+  --color-neutral-sub1: #231815;
+  --color-neutral-sub2: #e2e2e3;
+
+  /* ============================================================
+   * セマンティックカラー — 成功・完了
+   * ============================================================ */
+  --color-success-light: #d1fae5;
+  --color-success:       #10b981;
+  --color-success-dark:  #065f46;
+
+  /* セマンティックカラー — 警告・注意 */
+  --color-warning-light: #fef3c7;
+  --color-warning:       #f59e0b;
+  --color-warning-dark:  #92400e;
+
+  /* セマンティックカラー — エラー・危険 */
+  --color-error-light:   #fee2e2;
+  --color-error:         #ef4444;
+  --color-error-dark:    #991b1b;
+
+  /* セマンティックカラー — 情報 */
+  --color-info-light:    #dbeafe;
+  --color-info:          #3b82f6;
+  --color-info-dark:     #1e40af;
+}
